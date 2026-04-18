@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ignacio Manuel Cruz — Analista Financiero</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #f4f5f0;
+      color: #2a2a2a;
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: #1a3a2a;
+      padding: 3.5rem 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 420px; height: 100%;
+      background: repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(255,255,255,0.03) 18px, rgba(255,255,255,0.03) 19px);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: #b5c99a;
+      color: #1a3a2a;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.8rem;
+      font-weight: 600;
+      color: #f0ece2;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #8aaa78;
+      font-weight: 300;
+      margin-bottom: 1.6rem;
+    }
+    .hero-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      font-size: 0.85rem;
+      color: #b0c8a0;
+    }
+    .hero-contact span { display: flex; align-items: center; gap: 6px; }
+    .hero-contact .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #4a7c50;
+      flex-shrink: 0;
+    }
+    .hero-badge {
+      position: absolute; top: 2rem; right: 3rem;
+      background: rgba(181,201,154,0.12);
+      border: 1px solid rgba(181,201,154,0.3);
+      border-radius: 4px;
+      padding: 0.7rem 1.2rem;
+      text-align: center;
+    }
+    .hero-badge-main {
+      font-size: 0.75rem; color: #8aaa78;
+      font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .hero-badge-sub { font-size: 0.68rem; color: #4a7c50; margin-top: 3px; }
+
+    /* ── NAV ── */
+    nav {
+      background: #243d2e;
+      display: flex;
+      gap: 0;
+      border-bottom: 2px solid #2e5238;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-btn {
+      padding: 0.85rem 1.6rem;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7aa86c;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { color: #c5dba8; }
+    .nav-btn.active { color: #c5dba8; border-bottom-color: #b5c99a; }
+
+    /* ── SECTIONS ── */
+    .section { display: none; padding: 2.5rem 3rem; max-width: 900px; margin: 0 auto; }
+    .section.visible { display: block; }
+
+    .sec-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1a3a2a;
+      margin-bottom: 0.35rem;
+    }
+    .sec-rule {
+      width: 48px; height: 2px;
+      background: #4a7c50;
+      margin-bottom: 1.8rem;
+    }
+
+    /* ── SOBRE MÍ ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .about-card {
+      background: #fff;
+      border: 0.5px solid #d4dbc8;
+      border-radius: 8px;
+      padding: 1.25rem 1.4rem;
+    }
+    .about-card-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #4a7c50; margin-bottom: 0.55rem;
+    }
+    .about-card-text { font-size: 0.9rem; color: #3a3a3a; line-height: 1.7; }
+    .about-full {
+      grid-column: 1 / -1;
+      background: #f8faf5;
+      border-left: 3px solid #4a7c50;
+      border-radius: 0 8px 8px 0;
+    }
+
+    /* ── EXPERIENCIA ── */
+    .exp-item { margin-bottom: 2rem; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.3rem; }
+    .exp-title { font-size: 1rem; font-weight: 600; color: #1a3a2a; }
+    .exp-period {
+      font-size: 0.74rem; font-weight: 600; letter-spacing: 0.05em;
+      color: #4a7c50; background: #eaf3de; padding: 3px 9px; border-radius: 2px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .exp-org { font-size: 0.84rem; color: #5a7a5a; margin-bottom: 0.7rem; font-weight: 500; }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      font-size: 0.87rem; color: #444; line-height: 1.65;
+      padding-left: 1.1rem; position: relative; margin-bottom: 0.3rem;
+    }
+    .exp-bullets li::before { content: '›'; position: absolute; left: 0; color: #4a7c50; font-weight: 700; }
+    .exp-divider { border: none; border-top: 0.5px solid #d4dbc8; margin: 1.75rem 0; }
+
+    /* ── HABILIDADES ── */
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .skill-group {
+      background: #fff;
+      border: 0.5px solid #d4dbc8;
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+    }
+    .skill-group-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #4a7c50; margin-bottom: 0.9rem;
+    }
+    .skill-tag {
+      display: inline-block;
+      background: #eaf3de; color: #2e5238;
+      font-size: 0.77rem; font-weight: 500;
+      padding: 4px 10px; border-radius: 2px;
+      margin: 3px 3px 3px 0;
+    }
+    .skill-lang { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .skill-lang-name { font-size: 0.88rem; color: #2a2a2a; font-weight: 500; }
+    .skill-lang-level {
+      font-size: 0.73rem; color: #4a7c50; font-weight: 600;
+      background: #eaf3de; padding: 2px 9px; border-radius: 2px;
+    }
+
+    /* ── PROYECTOS ── */
+    .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .proj-card {
+      background: #fff;
+      border: 0.5px solid #d4dbc8;
+      border-radius: 8px;
+      padding: 1.3rem 1.4rem;
+      border-top: 3px solid #4a7c50;
+    }
+    .proj-card.accent { border-top-color: #1a3a2a; }
+    .proj-card-badge {
+      display: inline-block;
+      background: #1a3a2a; color: #b5c99a;
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 2px;
+      margin-bottom: 0.75rem;
+    }
+    .proj-card.accent .proj-card-badge { background: #4a7c50; color: #fff; }
+    .proj-card-title { font-size: 0.97rem; font-weight: 600; color: #1a3a2a; margin-bottom: 0.45rem; }
+    .proj-card-desc { font-size: 0.84rem; color: #555; line-height: 1.65; }
+    .proj-tools { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 5px; }
+    .proj-tool {
+      font-size: 0.71rem; font-weight: 500;
+      background: #f4f5f0; color: #3a5a3a;
+      padding: 3px 9px; border-radius: 2px;
+      border: 0.5px solid #c8d8b8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #1a3a2a;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.78rem;
+      color: #4a7c50;
+      margin-top: 2rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero { padding: 2.5rem 1.5rem 2rem; }
+      .hero h1 { font-size: 2rem; }
+      .hero-badge { display: none; }
+      nav { overflow-x: auto; }
+      .section { padding: 2rem 1.5rem; }
+      .about-grid, .skills-grid, .proj-grid { grid-template-columns: 1fr; }
+      .about-full { grid-column: 1; }
+      .exp-header { flex-direction: column; gap: 0.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">
+      <div class="hero-badge-main">Reto Banxico 2025</div>
+      <div class="hero-badge-sub">Semifinalista · Capitán</div>
+    </div>
+    <div class="hero-tag">Analista Financiero</div>
+    <h1>Ignacio Manuel Cruz</h1>
+    <p class="hero-sub">Economía · Finanzas Cuantitativas · Ciencia de Datos</p>
+    <div class="hero-contact">
+      <span><span class="dot"></span> Estado de México</span>
+      <span><span class="dot"></span> 55 1828 8114</span>
+      <span><span class="dot"></span> ignacio.manuelcz24@gmail.com</span>
+      <span><span class="dot"></span> UNAM · Facultad de Economía</span>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <button class="nav-btn active" onclick="showSection('sobre', this)">Sobre mí</button>
+    <button class="nav-btn" onclick="showSection('experiencia', this)">Experiencia</button>
+    <button class="nav-btn" onclick="showSection('habilidades', this)">Habilidades</button>
+    <button class="nav-btn" onclick="showSection('proyectos', this)">Proyectos</button>
+  </nav>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre" class="section visible">
+    <div class="sec-title">Perfil profesional</div>
+    <div class="sec-rule"></div>
+    <div class="about-grid">
+      <div class="about-card about-full">
+        <div class="about-card-label">Resumen</div>
+        <div class="about-card-text">Economista egresado de la Facultad de Economía de la UNAM, con sólida formación en análisis financiero, métodos cuantitativos y ciencia de datos. Con experiencia directa en la Secretaría de Hacienda y Crédito Público (SHCP), participando en el monitoreo de mercados financieros internacionales y estrategias de cobertura cambiaria. Semifinalista del Reto Banxico 2025.</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Formación</div>
+        <div class="about-card-text">Lic. Economía — UNAM (2025)<br>Diplomado en Ciencia de Datos — TecNM (2024)<br>Certificación AMIB Figura 3 (en curso)</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Áreas de enfoque</div>
+        <div class="about-card-text">Análisis de mercados financieros · Modelación cuantitativa · Gestión de portafolios · Política monetaria · Cobertura cambiaria</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia" class="section">
+    <div class="sec-title">Trayectoria profesional</div>
+    <div class="sec-rule"></div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Analista — Unidad de Crédito Público</div>
+        <div class="exp-period">Ene 2025 – Jul 2025</div>
+      </div>
+      <div class="exp-org">Secretaría de Hacienda y Crédito Público (SHCP) · Ciudad de México</div>
+      <ul class="exp-bullets">
+        <li>Monitoreo y análisis de mercados financieros internacionales: tipos de cambio y tasas de interés.</li>
+        <li>Elaboración de análisis cuantitativos de indicadores macroeconómicos para estrategias de cobertura cambiaria.</li>
+        <li>Procesamiento y modelado de bases de datos financieras con Python y Excel; reportes para analistas senior.</li>
+        <li>Actualización, valuación y seguimiento del portafolio de coberturas cambiarias.</li>
+      </ul>
+    </div>
+    <hr class="exp-divider">
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Profesor Adjunto — Series de Tiempo</div>
+        <div class="exp-period">Ago 2024 – Presente</div>
+      </div>
+      <div class="exp-org">Facultad de Economía, UNAM · Ciudad de México</div>
+      <ul class="exp-bullets">
+        <li>Apoyo en la impartición de cursos de series de tiempo; elaboración de exámenes y ejercicios analíticos.</li>
+        <li>Comunicación de conceptos económicos y financieros complejos con precisión técnica.</li>
+      </ul>
+    </div>
+    <hr class="exp-divider">
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div class="exp-title">Supervisor de Equipo / Ejecutivo Bancario</div>
+        <div class="exp-period">May 2019 – Sep 2020</div>
+      </div>
+      <div class="exp-org">Teleperformance</div>
+      <ul class="exp-bullets">
+        <li>Liderazgo de equipo en gestión de prevención de fraude para institución bancaria.</li>
+        <li>Cumplimiento y superación de KPIs: calidad, tasa de resolución y satisfacción del cliente.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HABILIDADES -->
+  <section id="habilidades" class="section">
+    <div class="sec-title">Habilidades</div>
+    <div class="sec-rule"></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-label">Herramientas técnicas</div>
+        <span class="skill-tag">Excel Avanzado</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Matplotlib</span>
+        <span class="skill-tag">R</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Bloomberg Terminal</span>
+        <span class="skill-tag">PowerPoint</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Finanzas y análisis</div>
+        <span class="skill-tag">Modelación financiera</span>
+        <span class="skill-tag">Análisis de riesgo</span>
+        <span class="skill-tag">Portafolios de inversión</span>
+        <span class="skill-tag">Cobertura cambiaria</span>
+        <span class="skill-tag">Series de tiempo</span>
+        <span class="skill-tag">Macroeconomía</span>
+        <span class="skill-tag">Finanzas públicas</span>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Idiomas</div>
+        <div class="skill-lang">
+          <span class="skill-lang-name">Español</span>
+          <span class="skill-lang-level">Nativo</span>
+        </div>
+        <div class="skill-lang">
+          <span class="skill-lang-name">Inglés</span>
+          <span class="skill-lang-level">B2 — Intermedio alto</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Competencias personales</div>
+        <span class="skill-tag">Liderazgo de equipos</span>
+        <span class="skill-tag">Trabajo bajo presión</span>
+        <span class="skill-tag">Comunicación analítica</span>
+        <span class="skill-tag">Colaboración interdisciplinaria</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS -->
+  <section id="proyectos" class="section">
+    <div class="sec-title">Proyectos y logros</div>
+    <div class="sec-rule"></div>
+    <div class="proj-grid">
+      <div class="proj-card accent">
+        <div class="proj-card-badge">Logro destacado</div>
+        <div class="proj-card-title">Semifinalista — Reto Banxico 2025</div>
+        <div class="proj-card-desc">Competencia nacional de política monetaria organizada por el Banco de México. Capitán de equipo, liderando la estrategia analítica y el desarrollo de modelos econométricos para propuestas de política.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">Política monetaria</span>
+          <span class="proj-tool">Econometría</span>
+          <span class="proj-tool">Liderazgo</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-badge">Experiencia SHCP</div>
+        <div class="proj-card-title">Análisis de portafolio de coberturas cambiarias</div>
+        <div class="proj-card-desc">Modelado y seguimiento de portafolios de coberturas cambiarias en la Unidad de Crédito Público; generación de reportes cuantitativos para toma de decisiones de analistas senior.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">Python</span>
+          <span class="proj-tool">Excel</span>
+          <span class="proj-tool">Mercados FX</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-badge">Academia</div>
+        <div class="proj-card-title">Profesor adjunto — Series de tiempo UNAM</div>
+        <div class="proj-card-desc">Reconocimiento al desempeño académico con nombramiento como profesor adjunto, comunicando conceptos cuantitativos avanzados a estudiantes de economía.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">Series de tiempo</span>
+          <span class="proj-tool">R</span>
+          <span class="proj-tool">Docencia</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-card-badge">Certificación</div>
+        <div class="proj-card-title">AMIB Figura 3 (en proceso)</div>
+        <div class="proj-card-desc">Certificación de la Asociación Mexicana de Instituciones Bursátiles, orientada a la operación y asesoría en instrumentos del mercado de valores mexicano.</div>
+        <div class="proj-tools">
+          <span class="proj-tool">Mercado de valores</span>
+          <span class="proj-tool">Regulación bursátil</span>
+          <span class="proj-tool">AMIB</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Ignacio Manuel Cruz · ignacio.manuelcz24@gmail.com · 55 1828 8114
+  </footer>
+
+  <script>
+    function showSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('visible');
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
